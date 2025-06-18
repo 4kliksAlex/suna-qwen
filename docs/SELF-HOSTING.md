@@ -45,6 +45,7 @@ Obtain the following API keys:
   - [OpenAI](https://platform.openai.com/)
   - [Groq](https://console.groq.com/)
   - [OpenRouter](https://openrouter.ai/)
+  - [Qwen](https://dashscope.aliyun.com/) - Alibaba's DashScope API for Qwen models
   - [AWS Bedrock](https://aws.amazon.com/bedrock/)
 
 - **Search and Web Scraping**:

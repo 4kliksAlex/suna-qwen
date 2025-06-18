@@ -19,7 +19,7 @@ MODELS = {
         },
         "tier_availability": ["free", "paid"]
     },
-    "openrouter/qwen/qwen3-235b-a22b": {
+    "openai/qwen-plus": {
         "aliases": ["qwen3"],
         "pricing": {
             "input_cost_per_million_tokens": 0.13,

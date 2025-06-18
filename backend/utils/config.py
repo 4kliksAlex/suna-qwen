@@ -177,7 +177,11 @@ class Configuration:
     XAI_API_KEY: Optional[str] = None
     OPENROUTER_API_BASE: Optional[str] = "https://openrouter.ai/api/v1"
     OR_SITE_URL: Optional[str] = "https://kortix.ai"
-    OR_APP_NAME: Optional[str] = "Kortix AI"    
+    OR_APP_NAME: Optional[str] = "Kortix AI"
+    
+    # Qwen (Alibaba DashScope) API configuration
+    QWEN_API_KEY: Optional[str] = None
+    QWEN_API_BASE: Optional[str] = "https://dashscope.aliyuncs.com/compatible-mode/v1"
     
     # AWS Bedrock credentials
     AWS_ACCESS_KEY_ID: Optional[str] = None
@@ -315,4 +319,4 @@ class Configuration:
         }
 
 # Create a singleton instance
-config = Configuration() 
+config = Configuration()

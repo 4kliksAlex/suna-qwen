@@ -38,7 +38,7 @@ class LLMRetryError(LLMError):
 
 def setup_api_keys() -> None:
     """Set up API keys from environment variables."""
-    providers = ['OPENAI', 'ANTHROPIC', 'GROQ', 'OPENROUTER', 'XAI']
+    providers = ['OPENAI', 'ANTHROPIC', 'GROQ', 'OPENROUTER', 'XAI', 'QWEN']
     for provider in providers:
         key = getattr(config, f'{provider}_API_KEY')
         if key:
@@ -50,6 +50,15 @@ def setup_api_keys() -> None:
     if config.OPENROUTER_API_KEY and config.OPENROUTER_API_BASE:
         os.environ['OPENROUTER_API_BASE'] = config.OPENROUTER_API_BASE
         logger.debug(f"Set OPENROUTER_API_BASE to {config.OPENROUTER_API_BASE}")
+
+    # Set up Qwen API configuration
+    if config.QWEN_API_KEY:
+        os.environ['DASHSCOPE_API_KEY'] = config.QWEN_API_KEY
+        logger.debug(f"Set DASHSCOPE_API_KEY for Qwen integration")
+        
+        if config.QWEN_API_BASE:
+            os.environ['QWEN_API_BASE'] = config.QWEN_API_BASE
+            logger.debug(f"Set QWEN_API_BASE to {config.QWEN_API_BASE}")
 
     # Set up AWS Bedrock credentials
     aws_access_key = config.AWS_ACCESS_KEY_ID
@@ -178,6 +187,20 @@ def prepare_params(
                 extra_headers["X-Title"] = app_name
             params["extra_headers"] = extra_headers
             logger.debug(f"Added OpenRouter site URL and app name to headers")
+
+    # Add Qwen-specific parameters
+    if model_name.startswith("openai/qwen"):
+        logger.debug(f"Preparing Qwen parameters for model: {model_name}")
+        
+        # Set the api_base for Qwen models if not already set
+        if not api_base and config.QWEN_API_BASE:
+            params["api_base"] = config.QWEN_API_BASE
+            logger.debug(f"Set Qwen API base to {config.QWEN_API_BASE}")
+        
+        # Use DASHSCOPE_API_KEY for authentication
+        if not api_key and config.QWEN_API_KEY:
+            params["api_key"] = config.QWEN_API_KEY
+            logger.debug("Set Qwen API key for authentication")
 
     # Add Bedrock-specific parameters
     if model_name.startswith("bedrock/"):
