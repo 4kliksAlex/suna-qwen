@@ -181,7 +181,7 @@ class Configuration:
     
     # Qwen (Alibaba DashScope) API configuration
     QWEN_API_KEY: Optional[str] = None
-    QWEN_API_BASE: Optional[str] = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    QWEN_API_BASE: Optional[str] = "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
     
     # AWS Bedrock credentials
     AWS_ACCESS_KEY_ID: Optional[str] = None
@@ -189,7 +189,7 @@ class Configuration:
     AWS_REGION_NAME: Optional[str] = None
     
     # Model configuration
-    MODEL_TO_USE: Optional[str] = "anthropic/claude-sonnet-4-20250514"
+    MODEL_TO_USE: Optional[str] = "openai/qwen-plus-latest"
     
     # Supabase configuration
     SUPABASE_URL: str

@@ -24,7 +24,7 @@ from utils.config import config
 litellm.modify_params=True
 
 # Constants
-MAX_RETRIES = 2
+MAX_RETRIES = 15
 RATE_LIMIT_DELAY = 30
 RETRY_DELAY = 0.1
 

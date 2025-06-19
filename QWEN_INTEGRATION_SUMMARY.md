@@ -15,13 +15,13 @@ This document summarizes the changes made to integrate the official Qwen API fro
 - Added `test_qwen()` function for integration testing
 
 ### 3. Model Constants (`backend/utils/constants.py`)
-- Replaced all occurrences of `openrouter/qwen/qwen3-235b-a22b` with `qwen-plus` across all tier levels
-- Updated the `qwen3` alias to point to `qwen-plus` instead of the OpenRouter version
+- Replaced all occurrences of `openrouter/qwen/qwen3-235b-a22b` with `qwen-plus-latest` across all tier levels
+- Updated the `qwen3` alias to point to `qwen-plus-latest` instead of the OpenRouter version
 
 ### 4. Setup Script (`setup.py`)
 - Added Qwen as provider option #4 in the setup wizard
 - Added Qwen to provider selection logic
-- Added Qwen model aliases: `['qwen-plus', 'qwen-turbo', 'qwen-max']`
+- Added Qwen model aliases: `['qwen-plus-latest', 'qwen-turbo', 'qwen-max']`
 - Updated Qwen configuration section with correct API base URL and model defaults
 
 ### 5. Environment Configuration (`backend/.env.example`)
@@ -39,7 +39,7 @@ The integration uses the OpenAI-compatible endpoint from Alibaba's DashScope:
 
 - **API Base**: `https://dashscope.aliyuncs.com/compatible-mode/v1`
 - **Authentication**: Uses `DASHSCOPE_API_KEY` (mapped from `QWEN_API_KEY` config)
-- **Models**: `qwen-plus`, `qwen-turbo`, `qwen-max`
+- **Models**: `qwen-plus-latest`, `qwen-turbo`, `qwen-max`
 
 ## Migration from OpenRouter
 

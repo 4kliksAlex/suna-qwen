@@ -34,9 +34,9 @@ async def test_qwen_integration():
     ]
     
     try:
-        print("📡 Making API call to qwen-plus...")
+        print("📡 Making API call to qwen-plus-latest...")
         response = await make_llm_api_call(
-            model_name="openai/qwen-plus",
+            model_name="openai/qwen-plus-latest",
             messages=test_messages,
             temperature=0.7,
             max_tokens=100
