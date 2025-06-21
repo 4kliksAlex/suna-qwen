@@ -501,7 +501,7 @@ async def run_agent(
                 system_prompt=system_message,
                 stream=stream,
                 llm_model=model_name,
-                llm_temperature=0,
+                llm_temperature=config.DEFAULT_LLM_TEMPERATURE,  # Use configurable temperature
                 llm_max_tokens=max_tokens,
                 tool_choice="auto",
                 max_xml_tool_calls=1,

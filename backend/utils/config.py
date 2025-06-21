@@ -236,6 +236,9 @@ class Configuration:
     # Admin API key for server-side operations
     ADMIN_API_KEY: Optional[str] = None
     
+    # LLM configuration
+    DEFAULT_LLM_TEMPERATURE: float = 0.05 # Changed from 0.0 to 0.7 for more creative responses
+
     @property
     def STRIPE_PRODUCT_ID(self) -> str:
         if self.ENV_MODE == EnvMode.STAGING:
