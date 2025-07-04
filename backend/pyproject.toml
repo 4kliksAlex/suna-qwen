@@ -4,9 +4,8 @@ version = "1.0"
 description = "open source generalist AI Agent"
 authors = [{ name = "marko-kraemer", email = "mail@markokraemer.com" }]
 readme = "README.md"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
 classifiers = [
-  "License :: OSI Approved :: Apache-2.0 License",
   "Programming Language :: Python :: 3.11",
 ]
 requires-python = ">=3.11"
@@ -74,3 +73,19 @@ repository = "https://github.com/kortix-ai/suna"
 
 [tool.uv]
 package = false
+
+[tool.setuptools.packages.find]
+include = [
+  "agent",
+  "agentpress",
+  "flags",
+  "knowledge_base",
+  "mcp_local",
+  "sandbox",
+  "scheduling",
+  "services",
+  "supabase",
+  "triggers",
+  "webhooks",
+  "workflows",
+]
